@@ -15,13 +15,13 @@ import {
 } from 'workbox-precaching';
 import { registerRoute, NavigationRoute } from 'workbox-routing';
 
-self.skipWaiting();
-clientsClaim();
+void self.skipWaiting();
+void clientsClaim();
 
 // Use with precache injection
-precacheAndRoute(self.__WB_MANIFEST);
+void precacheAndRoute(self.__WB_MANIFEST);
 
-cleanupOutdatedCaches();
+void cleanupOutdatedCaches();
 
 // Non-SSR fallbacks to index.html
 // Production SSR fallbacks to offline.html (except for dev)
