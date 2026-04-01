@@ -6,6 +6,16 @@ const routes: RouteRecordRaw[] = [
     component: () => import('layouts/MainLayout.vue'),
     children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
   },
+  {
+    path: '/login',
+    component: () => import('../modules/auth/layouts/MainLayout.vue'),
+    children: [{ path: '', component: () => import('../modules/auth/pages/LoginPage.vue') }],
+  },
+  {
+    path: '/register',
+    component: () => import('../modules/auth/layouts/MainLayout.vue'),
+    children: [{ path: '', component: () => import('../modules/auth/pages/RegisterPage.vue') }],
+  },
 
   // Always leave this as last one,
   // but you can also remove it
