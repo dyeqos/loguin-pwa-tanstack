@@ -1,5 +1,6 @@
 import { defineBoot } from '#q-app/wrappers';
 import axios, { type AxiosInstance } from 'axios';
+import { getAuthToken } from '../tools/utils/TokenUtil';
 
 declare module 'vue' {
   interface ComponentCustomProperties {
@@ -8,24 +9,40 @@ declare module 'vue' {
   }
 }
 
-// Be careful when using SSR for cross-request state pollution
-// due to creating a Singleton instance here;
-// If any client changes this (global) instance, it might be a
-// good idea to move this instance creation inside of the
-// "export default () => {}" function below (which runs individually
-// for each client)
-const api = axios.create({ baseURL: 'https://api.example.com' });
+const api: AxiosInstance = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Interceptor de request: añade token de auth si existe
+api.interceptors.request.use(
+  (config) => {
+    const token = getAuthToken();
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error), // eslint-disable-line @typescript-eslint/prefer-promise-reject-errors
+);
+
+// Interceptor de response: manejo global de errores
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    // Aquí puedes manejar errores globales, como 401 para logout
+    if (error.response?.status === 401) {
+      console.warn('Token expirado o inválido');
+    }
+    return Promise.reject(error); // eslint-disable-line @typescript-eslint/prefer-promise-reject-errors
+  },
+);
 
 export default defineBoot(({ app }) => {
-  // for use inside Vue files (Options API) through this.$axios and this.$api
-
   app.config.globalProperties.$axios = axios;
-  // ^ ^ ^ this will allow you to use this.$axios (for Vue Options API form)
-  //       so you won't necessarily have to import axios in each vue file
-
   app.config.globalProperties.$api = api;
-  // ^ ^ ^ this will allow you to use this.$api (for Vue Options API form)
-  //       so you can easily perform requests against your app's API
 });
 
 export { api };

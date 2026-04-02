@@ -62,27 +62,66 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { useQuasar } from 'quasar';
+import axios from 'axios';
+import { login as loginApi } from '../services/authService';
+import { setAuthSession } from '../composables/useAuth';
 
 const router = useRouter();
+const $q = useQuasar();
 const email = ref('');
 const password = ref('');
 const loading = ref(false);
 
-const onSubmit = () => {
+const onSubmit = async () => {
+  if (!email.value || !password.value) {
+    $q.notify({ type: 'negative', message: 'Email y password son obligatorios' });
+    return;
+  }
+
   loading.value = true;
-  console.log('Login:', { email: email.value, password: password.value });
-  setTimeout(() => {
+
+  try {
+    const response = await loginApi({ email: email.value, password: password.value });
+    setAuthSession(response);
+
+    $q.notify({ type: 'positive', message: `Bienvenido ${response.fullName}` });
+    await router.push('/');
+  } catch (error) {
+    let message = 'Error al iniciar sesión';
+
+    if (axios.isAxiosError(error)) {
+      const errData = error.response?.data as
+        | { message?: string; error?: string; statusCode?: number }
+        | undefined;
+
+      if (errData?.message) {
+        message = errData.message;
+      } else if (errData?.error) {
+        message = errData.error;
+      } else {
+        message = error.response?.statusText || error.message;
+      }
+
+      if (errData?.statusCode) {
+        message += ` (codigo ${errData.statusCode})`;
+      }
+    } else if (error instanceof Error) {
+      message = error.message;
+    }
+
+    $q.notify({ type: 'negative', message });
+  } finally {
     loading.value = false;
-    void router.push('/');
-  }, 1000);
+  }
 };
 
-const goToRegister = () => {
-  void router.push('/register');
+const goToRegister = async () => {
+  await router.push('/register');
 };
 
 const loginWithGoogle = () => {
-  console.log('Login with Google');
+  $q.notify({ type: 'info', message: 'Login con Google no implementado aún' });
 };
 </script>
 

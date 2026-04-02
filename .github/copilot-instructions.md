@@ -32,3 +32,21 @@ You are an AI programming assistant specialized in Quasar.js framework.
 - Always check Quasar documentation for component APIs
 - Consider mobile-first approach
 - Use Quasar's theming system when styling
+- Métodos globales utilitarios agregarlos en /tools/utils
+- Validaciones globales utilitarios agregarlos en /tools/validations
+- configuración global de axios agregarlo en boot/axios.ts y exportar el cliente de axios para su uso en los servicios, por ejemplo, si quieres agregar un interceptor para agregar el token de autenticación a cada solicitud, puedes hacerlo en boot/axios.ts y luego exportar el cliente de axios para usarlo en tus servicios.
+
+## Arquitectura
+
+- DDD
+- modularizar ej. auth, user, product, etc.
+- dentro de cada modulo:
+- apis dentro de /services
+- composables dentro de /composables
+- componentes dentro de /components
+- paginas dentro de /pages
+- rutas dentro de /router
+- store dentro de /stores
+- usar interfaces o types para definir modelos de datos, en caso de interfaces globales ponerlos en src/types o src/interfaces, luego importarlos en los archivos correspondientes, por ejemplo, si tienes una interfaz User, puedes crear un archivo src/interfaces/User.ts y exportar la interfaz desde ahí, luego importarla en los componentes o servicios que la necesiten, si es propio del modulo ponerlo dentro de su estructura.
+- no usar archivos de barril index.ts
+- flujo .vue -> composable -> service -> api
