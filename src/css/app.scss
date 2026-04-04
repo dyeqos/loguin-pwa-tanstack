@@ -1,5 +1,8 @@
 // app global css in SCSS form
-.login-page {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+//AUTH PAGE
+.auth-page {
   min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
 }
+//END AUTH PAGE

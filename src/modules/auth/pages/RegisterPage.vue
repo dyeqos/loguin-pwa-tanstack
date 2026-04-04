@@ -109,11 +109,3 @@ const registerWithGoogle = () => {
   console.log('Register with Google');
 };
 </script>
-
-<style scoped>
-.auth-page {
-  min-height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
-}
-</style>

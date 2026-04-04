@@ -7,21 +7,19 @@ const routes: RouteRecordRaw[] = [
     children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
   },
   {
-    path: '/login',
+    path: '/auth',
     component: () => import('../modules/auth/layouts/MainLayout.vue'),
-    children: [{ path: '', component: () => import('../modules/auth/pages/LoginPage.vue') }],
-  },
-  {
-    path: '/register',
-    component: () => import('../modules/auth/layouts/MainLayout.vue'),
-    children: [{ path: '', component: () => import('../modules/auth/pages/RegisterPage.vue') }],
+    children: [
+      { path: 'login', component: () => import('../modules/auth/pages/LoginPage.vue') },
+      { path: 'register', component: () => import('../modules/auth/pages/RegisterPage.vue') },
+    ],
   },
 
   // Always leave this as last one,
   // but you can also remove it
   {
     path: '/:catchAll(.*)*',
-    component: () => import('pages/ErrorNotFound.vue'),
+    redirect: '/auth/login',
   },
 ];
 

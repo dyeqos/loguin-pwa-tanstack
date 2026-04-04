@@ -53,7 +53,7 @@
       </q-card-section>
 
       <q-card-section class="text-center">
-        <q-btn flat color="primary" label="Don't have an account? Register" @click="goToRegister" />
+        <q-btn flat color="primary" label="No tiene una Cuenta? Registrar" @click="goToRegister" />
       </q-card-section>
     </q-card>
   </q-page>
@@ -63,54 +63,20 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useQuasar } from 'quasar';
-import axios from 'axios';
-import { login as loginApi } from '../services/authService';
-import { setAuthSession } from '../composables/useAuth';
+import { useAuth } from '../composables/useAuth';
 
 const router = useRouter();
 const $q = useQuasar();
+const { login } = useAuth();
 const email = ref('');
 const password = ref('');
 const loading = ref(false);
 
 const onSubmit = async () => {
-  if (!email.value || !password.value) {
-    $q.notify({ type: 'negative', message: 'Email y password son obligatorios' });
-    return;
-  }
-
   loading.value = true;
 
   try {
-    const response = await loginApi({ email: email.value, password: password.value });
-    setAuthSession(response);
-
-    $q.notify({ type: 'positive', message: `Bienvenido ${response.fullName}` });
-    await router.push('/');
-  } catch (error) {
-    let message = 'Error al iniciar sesión';
-
-    if (axios.isAxiosError(error)) {
-      const errData = error.response?.data as
-        | { message?: string; error?: string; statusCode?: number }
-        | undefined;
-
-      if (errData?.message) {
-        message = errData.message;
-      } else if (errData?.error) {
-        message = errData.error;
-      } else {
-        message = error.response?.statusText || error.message;
-      }
-
-      if (errData?.statusCode) {
-        message += ` (codigo ${errData.statusCode})`;
-      }
-    } else if (error instanceof Error) {
-      message = error.message;
-    }
-
-    $q.notify({ type: 'negative', message });
+    await login(email.value, password.value);
   } finally {
     loading.value = false;
   }
@@ -124,11 +90,3 @@ const loginWithGoogle = () => {
   $q.notify({ type: 'info', message: 'Login con Google no implementado aún' });
 };
 </script>
-
-<style scoped>
-.auth-page {
-  min-height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
-}
-</style>

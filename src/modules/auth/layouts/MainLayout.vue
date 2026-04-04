@@ -1,6 +1,4 @@
-<script setup lang="ts">
-// Layout for authentication pages
-</script>
+<script setup lang="ts"></script>
 <template>
   <q-layout view="lHh Lpr lFf">
     <q-page-container class="q-pa-none full-height">
@@ -8,5 +6,3 @@
     </q-page-container>
   </q-layout>
 </template>
-
-<style scoped></style>
