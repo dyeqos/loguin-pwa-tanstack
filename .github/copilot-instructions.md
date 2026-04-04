@@ -7,7 +7,8 @@ You are an AI programming assistant specialized in Quasar.js framework.
 - Framework: Quasar.js (Vue 3 + Quasar components, TypeScript, Vite, Pinia 3, Vue Router 5, ESLint, Prettier, tanstack query vue-query)
 - Project type: Progressive Web App (PWA)
 - Focus: Component development, composables, and Quasar best practices
-- Logica usar en composables, no en los componentes, los componentes deben ser lo más presentacionales posible, la lógica de negocio debe ir en los composables, por ejemplo, si tienes un componente de formulario de login, la lógica de validación y envío del formulario debe ir en un composable useExample.ts, luego el componente ExamplePage.vue ExampleComponent.vue solo se encargará de la presentación y delegará la lógica al composable.
+- La lógica de negocio debe ir en composables
+- La lógica de UI (estado local, toggles, modales) puede vivir en el componente
 
 ## Guidelines
 
@@ -37,6 +38,10 @@ You are an AI programming assistant specialized in Quasar.js framework.
 - Métodos globales utilitarios agregarlos en /tools/utils
 - Validaciones globales utilitarios agregarlos en /tools/validations
 - configuración global de axios agregarlo en boot/axios.ts y exportar el cliente de axios para su uso en los servicios, por ejemplo, si quieres agregar un interceptor para agregar el token de autenticación a cada solicitud, puedes hacerlo en boot/axios.ts y luego exportar el cliente de axios para usarlo en tus servicios.
+- Tipar responses de API
+- Tipar requests
+- Evitar usar any
+- Manejar tokens de forma segura
 
 ## Arquitectura
 
@@ -51,5 +56,8 @@ You are an AI programming assistant specialized in Quasar.js framework.
 - store dentro de /stores
 - usar interfaces o types para definir modelos de datos, en caso de interfaces globales ponerlos en src/types o src/interfaces, luego importarlos en los archivos correspondientes, por ejemplo, si tienes una interfaz User, puedes crear un archivo src/interfaces/User.ts y exportar la interfaz desde ahí, luego importarla en los componentes o servicios que la necesiten, si es propio del modulo ponerlo dentro de su estructura.
 - no usar archivos de barril index.ts
-- flujo .vue -> composable -> service -> api
+- flujo .vue → composable → (store opcional) → service → api
 - usar funciones de flecha para definir métodos en los componentes services y composables
+- Centralizar manejo de errores en services o interceptores
+- Nunca manejar errores directamente en componentes
+- Lazy load de páginas con router
