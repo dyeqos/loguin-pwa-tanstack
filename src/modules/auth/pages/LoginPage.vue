@@ -1,3 +1,34 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { useQuasar } from 'quasar';
+import { useAuth } from '../composables/useAuth';
+
+const router = useRouter();
+const $q = useQuasar();
+const { login } = useAuth();
+const email = ref('');
+const password = ref('');
+const loading = ref(false);
+
+const onSubmit = async () => {
+  loading.value = true;
+
+  try {
+    await login(email.value, password.value);
+  } finally {
+    loading.value = false;
+  }
+};
+
+const goToRegister = async () => {
+  await router.push('/auth/register');
+};
+
+const loginWithGoogle = () => {
+  $q.notify({ type: 'info', message: 'Login con Google no implementado aún' });
+};
+</script>
 <template>
   <q-page class="auth-page q-ma-none q-pa-none flex flex-center full-height">
     <q-card
@@ -58,35 +89,3 @@
     </q-card>
   </q-page>
 </template>
-
-<script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-import { useQuasar } from 'quasar';
-import { useAuth } from '../composables/useAuth';
-
-const router = useRouter();
-const $q = useQuasar();
-const { login } = useAuth();
-const email = ref('');
-const password = ref('');
-const loading = ref(false);
-
-const onSubmit = async () => {
-  loading.value = true;
-
-  try {
-    await login(email.value, password.value);
-  } finally {
-    loading.value = false;
-  }
-};
-
-const goToRegister = async () => {
-  await router.push('/register');
-};
-
-const loginWithGoogle = () => {
-  $q.notify({ type: 'info', message: 'Login con Google no implementado aún' });
-};
-</script>

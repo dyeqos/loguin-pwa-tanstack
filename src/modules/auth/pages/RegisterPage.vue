@@ -12,15 +12,6 @@
       <q-card-section>
         <q-form @submit="onSubmit" class="q-gutter-y-xs">
           <q-input
-            v-model="name"
-            label="Full Name"
-            dense
-            filled
-            lazy-rules
-            :rules="[(val) => (val && val.length > 0) || 'Name is required']"
-          />
-
-          <q-input
             v-model="email"
             label="Email"
             dense
@@ -84,28 +75,41 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { useQuasar } from 'quasar';
+import { useAuth } from '../composables/useAuth';
 
 const router = useRouter();
-const name = ref('');
+const $q = useQuasar();
+const { register } = useAuth();
 const email = ref('');
 const password = ref('');
 const confirmPassword = ref('');
 const loading = ref(false);
 
-const onSubmit = () => {
+const onSubmit = async () => {
+  if (!email.value || !password.value || !confirmPassword.value) {
+    $q.notify({ type: 'negative', message: 'Todos los campos son obligatorios' });
+    return;
+  }
+
+  if (password.value !== confirmPassword.value) {
+    $q.notify({ type: 'negative', message: 'Las contraseñas no coinciden' });
+    return;
+  }
+
   loading.value = true;
-  console.log('Register:', { name: name.value, email: email.value, password: password.value });
-  setTimeout(() => {
+  try {
+    await register(email.value, password.value);
+  } finally {
     loading.value = false;
-    void router.push('/login');
-  }, 1000);
+  }
 };
 
 const goToLogin = () => {
-  void router.push('/login');
+  void router.push('/auth/login');
 };
 
 const registerWithGoogle = () => {
-  console.log('Register with Google');
+  $q.notify({ type: 'info', message: 'Registro con Google no implementado aún' });
 };
 </script>
