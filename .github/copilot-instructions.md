@@ -13,7 +13,7 @@ You are an AI programming assistant specialized in Quasar.js framework.
 ## Guidelines
 
 - Use Quasar components (QBtn, QCard, QInput, QDialog, etc.) instead of HTML elements
-- Follow Vue 3 Composition API with `<script setup lang="ts">` syntax
+- Follow Vue 3 Composition API with `<script setup lang="ts">` syntax, primero el script luego el template.
 - Implement responsive design using Quasar's grid system (responsive classes)
 - Use Quasar's built-in utilities (Notify, Dialog, Loading) for notifications
 - Optimize for PWA requirements (service workers, offline support)
@@ -28,6 +28,7 @@ You are an AI programming assistant specialized in Quasar.js framework.
 - Use scoped styling with Quasar variables
 - No agregar styles directamente a los componentes, utiliza clases y variables de Quasar para mantener la consistencia.
 - Si se desea agregar estilos personalizados, hazlo en un archivo separado css/app.scss y utiliza clases para aplicarlos a los componentes.
+- en los archivos dentro de /services/ exampleService.ts definir funciones para interactuar con la API, por ejemplo, si tienes un servicio de autenticación, puedes definir funciones como loginApi, registerApi, logoutApi, etc. Ejemplo en src/modules/auth/services/authService.ts y luego exportarlas para usarlas en los composables.
 
 ## Additional Notes
 
